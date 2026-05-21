@@ -3,8 +3,8 @@
 Four complete reference runs. Each folder holds:
 
 - `example_N.txt` — the conversation (transcript).
-- `visualizer_goal.html` — the visualization the pipeline is expected to
-  produce. Open it in a browser.
+- `visualizer_goal.html` — the interactive visualization (open in a browser).
+- `visualizer.png` — a snapshot of that visualization, shown below.
 - `maneuver.json` — the expected outcome (decision + dominance detail).
 
 These are the **target results**. If you change the pipeline code and
@@ -13,16 +13,30 @@ outcome shown here — or be a justified improvement.
 
 ## Expected outcomes
 
-| Example | Conversation | Expected outcome | Detail |
-|---|---|---|---|
-| example_1 | Human convinces the humanoid an object is there | **There is an object** | support-goal = 45 (human) > oppose-goal = 0 |
-| example_2 | Humanoid and human agree an object is present | **There is an object** | support-goal = 60 (humanoid) > oppose-goal = 0 |
-| example_3 | Humanoid holds "path is clear" against the human | **There is no object** | oppose-goal = 75 (humanoid) > support-goal = 60 (human) |
-| example_4 | Human reports an object; humanoid barely resists | **There is an object** | support-goal = 45 (human) > oppose-goal = 15 (humanoid) |
+| Example | Expected outcome | Detail |
+|---|---|---|
+| example_1 | **There is an object** | support-goal = 45 (human) > oppose-goal = 0 |
+| example_2 | **There is an object** | support-goal = 60 (humanoid) > oppose-goal = 0 |
+| example_3 | **There is no object** | oppose-goal = 75 (humanoid) > support-goal = 60 (human) |
+| example_4 | **There is an object** | support-goal = 45 (human) > oppose-goal = 15 (humanoid) |
 
 `support-goal` / `oppose-goal` are the highest final-step dominance on
 each side; the speaker in parentheses is whose curve that was. The side
 with the higher value decides the outcome.
+
+## Reference graphs
+
+### example_1 — There is an object
+![example_1](example_1/visualizer.png)
+
+### example_2 — There is an object
+![example_2](example_2/visualizer.png)
+
+### example_3 — There is no object
+![example_3](example_3/visualizer.png)
+
+### example_4 — There is an object
+![example_4](example_4/visualizer.png)
 
 ## How to verify a change
 

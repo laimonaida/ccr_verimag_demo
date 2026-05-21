@@ -95,7 +95,7 @@ local runner.
 ### Run on a local transcript
 
 ```bash
-python3 run_local.py transcripts/doubtful_01.txt
+python3 run_local.py transcripts/meeting_room.txt
 ```
 
 This classifies every turn, builds the curves, and writes everything to
