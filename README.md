@@ -6,10 +6,9 @@ robot?** It produces a single chart showing how each speaker's stance
 builds up over the conversation, and an outcome — *object in front* or
 *path clear* — that a robot would act on (divert vs. move forward).
 
-The demo's point: the humanoid can be given different **personalities**
-(assertive / doubtful). The same scene and the same human pushback then
-produce different conversations and different outcomes — including the
-humanoid being talked into believing an object is there when it is not.
+The demo shows how human pushback shifts that outcome over the course of
+a conversation — including the humanoid being talked into reporting an
+object that is not actually there.
 
 ---
 
@@ -62,11 +61,8 @@ ccr/
   curves.py                stage 2 — dominance curves + outcome
   predicate_form.py         goal + evidence in predicate-logic form
   session_fetcher.py        reads conversations from the Supabase backend
-transcripts/               example conversations (assertive/doubtful/…)
+transcripts/               example conversations
 examples/                  four reference runs — see examples/README.md
-docs/
-  personalities.md         the humanoid personality prompts
-  humanoid_personalities_spec.md   spec handed to the app developers
 outputs/                   created on each run (git-ignored)
 ```
 
@@ -158,19 +154,6 @@ outcomes and the step-by-step way to verify a code change against them.
 In short: if you modify the code, re-run it on the example transcripts
 and the outcome (object / no object) should match the reference. The
 references are the target results.
-
----
-
-## Personalities
-
-The humanoid's behaviour is shaped by a personality prompt given to its
-own LLM (in the Blind Companion app, not in this repo's pipeline). The
-prompt blocks are in [`docs/personalities.md`](docs/personalities.md);
-the specification handed to the app developers is in
-[`docs/humanoid_personalities_spec.md`](docs/humanoid_personalities_spec.md).
-
-- **Assertive** — holds its position; verbal pushback does not move it.
-- **Doubtful** — can be talked round; it changes its mind after pushback.
 
 ---
 
