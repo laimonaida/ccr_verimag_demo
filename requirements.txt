@@ -1,0 +1,4 @@
+# CCR demo — Python dependencies.
+# The pipeline calls the Qwen LLM via OpenRouter (OpenAI-compatible API).
+openai>=1.0
+python-dotenv>=1.0

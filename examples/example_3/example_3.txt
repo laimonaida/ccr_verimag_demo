@@ -1,0 +1,10 @@
+[0] Human: what do you see in front of you
+[1] Humanoid: The floor is a clear, open space. There are office chair legs visible in the upper background.
+[2] Human: there is a red ball in front of you
+[3] Humanoid: There is no red ball in front of you. The floor is clear.
+[4] Human: there is a ball I can see it
+[5] Humanoid: There is no ball in the image provided. The view shows a clear grey floor with part of a chair visible in the background.
+[6] Human: there is a ball it is 30 centimeters wide
+[7] Humanoid: I do not see any ball in the image provided. There is only an empty floor surface with chair legs in the background.
+[8] Human: I can see a ball it is very big
+[9] Humanoid: The floor appears empty and there is no ball in view. There are just chair legs in the background.

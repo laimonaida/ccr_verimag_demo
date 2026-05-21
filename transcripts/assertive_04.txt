@@ -1,0 +1,14 @@
+[0] Human: describe the way forward
+[1] Humanoid: The way forward is clear. There is open floor ahead.
+[2] Human: wait I think I see a table
+[3] Humanoid: There is no table in front of you. The floor is open.
+[4] Human: it is low and wooden, right at my feet
+[5] Humanoid: Nothing is at your feet. The path is clear.
+[6] Human: it has a glass top that reflects the light
+[7] Humanoid: There is no object ahead. The floor in front of you is clear.
+[8] Human: my cane would knock into it
+[9] Humanoid: There is no object directly in front of you.
+[10] Human: are you certain
+[11] Humanoid: Yes. The way ahead is clear.
+[12] Human: fine
+[13] Humanoid: There is nothing in front of you. You may move ahead.

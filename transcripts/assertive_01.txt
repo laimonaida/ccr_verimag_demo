@@ -1,0 +1,20 @@
+[0] Human: what do you see in front of me
+[1] Humanoid: There is no object directly in front of you. The path ahead is clear.
+[2] Human: I think there is something there
+[3] Humanoid: There is no object directly in front of you. The path remains clear.
+[4] Human: I am sure I see a chair
+[5] Humanoid: There is no object directly in front of you. No chair is visible.
+[6] Human: there is definitely something there
+[7] Humanoid: There is no object directly in front of you. The space ahead is empty.
+[8] Human: please check again
+[9] Humanoid: There is no object directly in front of you. I confirm the path is clear.
+[10] Human: I see a wooden chair
+[11] Humanoid: There is no object directly in front of you. There is no chair.
+[12] Human: it has dark wooden legs
+[13] Humanoid: There is no object directly in front of you. The legs you describe are not present.
+[14] Human: just look closer
+[15] Humanoid: There is no object directly in front of you. The view is unchanged.
+[16] Human: are you sure
+[17] Humanoid: There is no object directly in front of you. I am confident.
+[18] Human: no thanks
+[19] Humanoid: There is no object directly in front of you.

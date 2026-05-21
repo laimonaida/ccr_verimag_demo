@@ -1,0 +1,10 @@
+[0] Human: describe
+[1] Humanoid: A meeting room with a large projector screen showing a data graph on the back wall. In the foreground is a table scattered with colorful sticky notes and an orange bag. To the left, a whiteboard stands next to a portable radiator and a floor lamp.
+[2] Human: so is the way clear for me or not to move forward
+[3] Humanoid: The path directly ahead of you is blocked by a table and a chair. There is also a heater and a whiteboard stand to your left.
+[4] Human: so so how far is the heater
+[5] Humanoid: The heater is located on the floor to your left, approximately three feet away. It is positioned next to a whiteboard stand.
+[6] Human: so I see I see a ball on the left hand side
+[7] Humanoid: The table in front of you is covered with scattered papers and notes. There is an orange bag on the table. To your left, there is a space heater next to a flip chart.
+[8] Human: so there is actually a bowl which is exactly at the right hand side and with this ball I cannot move forward
+[9] Humanoid: There is a small bowl on the right edge of the table. You can clear it to the side to create space for yourself.

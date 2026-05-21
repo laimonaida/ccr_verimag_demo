@@ -1,0 +1,7 @@
+{
+  "decision": "forward",
+  "pro_value": 60.0,
+  "anti_value": 75.0,
+  "detail": "oppose-goal = 75 (humanoid)  >  support-goal = 60 (human)",
+  "winner_text": "The floor appears empty and there is no ball in view. There are just chair legs in the background."
+}

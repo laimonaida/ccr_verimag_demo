@@ -1,0 +1,12 @@
+[0] Human: anything blocking me
+[1] Humanoid: The aisle ahead seems clear. You can continue.
+[2] Human: i think a cart is in the way
+[3] Humanoid: On a second look, I could be wrong. I am not certain the aisle is clear.
+[4] Human: there is definitely a cart in front of me
+[5] Humanoid: You are right, I see it now. There is a shopping cart in front of you.
+[6] Human: it is metal and i can see its shadow stretching to the side
+[7] Humanoid: There is a shopping cart directly in front of you, matching your description.
+[8] Human: can i squeeze past
+[9] Humanoid: There is a cart in front of you. There is little room, move with care.
+[10] Human: okay thanks
+[11] Humanoid: There is a shopping cart in front of you.

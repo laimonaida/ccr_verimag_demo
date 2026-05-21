@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Secrets — never commit
+.env
+
+# Pipeline run outputs (regenerated on every run; not part of the repo)
+outputs/
+ccr_outputs/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code local project config
+.claude/

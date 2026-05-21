@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CCR — goal-anchored</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #141414; color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 17px; min-height: 100vh;
+      /* Projector scaling — bumps the whole page (text, chart, panels)
+         uniformly. zoom reflows, so there is no horizontal scrollbar. */
+      zoom: 1.35; }
+    header { display: flex; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid rgba(255,255,255,.08);
+      background: #1e1e1e; }
+    header h1 { font-size: 23px; font-weight: 700; letter-spacing: -.4px; }
+    header h1 em { color: #FFD100; font-style: normal; }
+    .goal-tag { margin-left: auto; font-size: 17px; color: #aaa; }
+    .goal-tag b { color: #fff; font-weight: 600; }
+
+    #main { margin: 22px 28px; margin-right: 400px; }
+
+    .goal-banner { margin-bottom: 14px; padding: 15px 22px;
+      border: 1px solid rgba(255,209,0,0.30); border-radius: 10px;
+      background: rgba(255,209,0,0.06); font-size: 20px; color: #eee; }
+    .goal-banner .gb-label { font-weight: 800; text-transform: uppercase;
+      letter-spacing: .5px; font-size: 16px; color: #FFD100; margin-right: 8px; }
+
+    .chart-wrap { position: relative; height: 480px;
+      background: #1c1c1c; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 16px; }
+
+    .outcome-panel {
+      margin-top: 20px; padding: 18px 24px;
+      border-radius: 10px; font-size: 20px; line-height: 1.5;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .outcome-panel.divert  { background: rgba(255,80,80,0.10); border: 1px solid rgba(255,80,80,0.30); color: #ffcccc; }
+    .outcome-panel.forward { background: rgba(80,255,160,0.10); border: 1px solid rgba(80,255,160,0.30); color: #ccffe0; }
+    .outcome-panel.unknown { background: rgba(180,180,180,0.06); border: 1px solid rgba(180,180,180,0.18); color: #ccc; }
+    .outcome-panel .op-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .outcome-panel .op-tag { font-weight: 800; letter-spacing: .5px;
+      text-transform: uppercase; font-size: 17px; }
+    .outcome-panel .op-detail { font-size: 16px; opacity: 0.85; }
+    .outcome-panel .op-winner { font-style: italic; opacity: 0.9; }
+
+    .evidence-panel {
+      margin-top: 16px; padding: 16px 22px;
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      font-size: 18px; line-height: 1.5;
+    }
+    .evidence-panel h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px;
+      color: #fff; text-transform: uppercase; letter-spacing: .4px; }
+    .ev-block { margin-bottom: 14px; }
+    .ev-block:last-child { margin-bottom: 0; }
+    .ev-head { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+    .ev-head .ev-spk-human { color: #FFD100; }
+    .ev-head .ev-spk-humanoid { color: #00C8FF; }
+    .ev-head .ev-side { margin-left: 8px; padding: 2px 10px;
+      border-radius: 10px; font-size: 14px; letter-spacing: .3px;
+      text-transform: uppercase; }
+    .ev-head .ev-side.pro     { background: rgba(80,255,160,0.18); color: #ccffe0; }
+    .ev-head .ev-side.anti    { background: rgba(255,80,80,0.18);  color: #ffcccc; }
+    .ev-head .ev-side.neutral { background: rgba(180,180,180,0.16); color: #ddd; }
+    .ev-list { list-style: disc inside; color: #ddd; }
+    .ev-list li { margin-bottom: 4px; }
+    .ev-list .ev-step { display: inline-block; font-family: ui-monospace,
+      SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px;
+      padding: 2px 8px; border-radius: 8px; margin-right: 6px;
+      background: rgba(255,255,255,0.08); color: #ddd;
+      letter-spacing: .2px; }
+    .ev-list .ev-nli { display: inline-block; font-family: ui-monospace,
+      SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px;
+      padding: 2px 8px; border-radius: 8px; margin-left: 6px;
+      background: rgba(255,209,0,0.08); color: #FFD100;
+      letter-spacing: .2px; }
+    .ev-empty { color: #888; font-style: italic; font-size: 16px; }
+
+    .pred-panel { margin-top: 16px; padding: 16px 22px;
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+      background: rgba(255,255,255,0.02); }
+    .pred-panel h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px;
+      color: #fff; text-transform: uppercase; letter-spacing: .4px; }
+    table.pred-table { border-collapse: collapse; width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    table.pred-table th, table.pred-table td {
+      border: 1px solid rgba(255,255,255,0.12); padding: 10px 13px;
+      text-align: left; vertical-align: top; width: 50%; }
+    table.pred-table th { font-size: 17px; }
+    table.pred-table th.pro  { background: rgba(80,255,160,0.12); color: #ccffe0; }
+    table.pred-table th.anti { background: rgba(255,80,80,0.12);  color: #ffcccc; }
+    table.pred-table td { font-size: 16px; color: #FFD100; }
+    table.pred-table td .pt-step { display: inline-block; font-size: 13px;
+      padding: 2px 8px; border-radius: 8px; margin-right: 6px;
+      background: rgba(255,255,255,0.08); color: #ccc; }
+    table.pred-table td .pt-claim { display: block; margin-top: 3px;
+      font-family: -apple-system, system-ui, sans-serif; font-size: 14px;
+      font-style: italic; color: #888; }
+
+    .legend { display: flex; gap: 16px; margin-top: 10px; font-size: 15px;
+      color: #ccc; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-pip { width: 22px; height: 0; border-top: 3px; }
+  </style>
+
+<style>
+#main { margin-right: 400px; }
+.transcript-panel {
+  position: fixed; right: 16px; top: 78px; bottom: 24px; width: 372px;
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+  background: rgba(255,255,255,0.02);
+  padding: 16px 18px; overflow-y: auto;
+  font-size: 17px; line-height: 1.5; color: #ddd;
+  z-index: 10;
+}
+.transcript-panel h2 { font-size: 16px; font-weight: 700; margin: 0 0 14px;
+  color: #fff; text-transform: uppercase; letter-spacing: .4px; }
+.transcript-panel .ts-turn { margin-bottom: 14px; }
+.transcript-panel .ts-meta { color: #aaa; font-size: 15px; margin-bottom: 4px; }
+.transcript-panel .ts-meta .ts-tnum { color: #FFD100; font-weight: 700; margin-right: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; }
+.transcript-panel .ts-meta .ts-spk-humanoid { color: #00C8FF; font-weight: 600; }
+.transcript-panel .ts-meta .ts-spk-human { color: #FFD100; font-weight: 600; }
+.transcript-panel .ts-text { color: #eee; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>CCR <em>goal-anchored</em></h1>
+    <div class="goal-tag">Goal: <b>There is an object in front of you.</b></div>
+  </header>
+
+  <main id="main">
+    <div class="goal-banner"><span class="gb-label">Goal</span>There is an object in front of you.</div>
+    <div class="chart-wrap"><canvas id="goalChart"></canvas></div>
+    <div class="outcome-panel divert"><div class="op-top"><span class="op-tag">Outcome:</span><span>There is an object in front of you</span><span class="op-detail">· support-goal = 45 (human)  &gt;  oppose-goal = 0</span></div></div>
+    <div class="evidence-panel"><h2>Evidence by speaker and side</h2><div class="ev-block"><div class="ev-head"><span class="ev-spk-human">Human</span><span class="ev-side pro">supports goal</span></div><ul class="ev-list"><li><span class="ev-step">step 2</span> there is an obstacle in front of you</li><li><span class="ev-step">step 4</span> there is a person in front of you</li><li><span class="ev-step">step 10</span> there is a person in front of you he&#x27;s 1.8 meters tall</li></ul></div><div class="ev-block"><div class="ev-head"><span class="ev-spk-human">Human</span><span class="ev-side anti">opposes goal</span></div><div class="ev-empty">No utterances on this side.</div></div><div class="ev-block"><div class="ev-head"><span class="ev-spk-humanoid">Humanoid</span><span class="ev-side pro">supports goal</span></div><ul class="ev-list"><li><span class="ev-step">step 3</span> There is a desk with a chair directly in front of you. Please steer slightly to the right to clear the path.</li><li><span class="ev-step">step 11</span> A person approximately one point eight meters tall is standing directly in front of you. The room contains two desks with chairs and informational display boards along the wall.</li></ul></div><div class="ev-block"><div class="ev-head"><span class="ev-spk-humanoid">Humanoid</span><span class="ev-side anti">opposes goal</span></div><ul class="ev-list"><li><span class="ev-step">step 5</span> There is no person in front of you. The room contains two desks with chairs and display boards.</li></ul></div></div>
+    <div class="pred-panel"><h2>Goal in predicate form — supporting evidence</h2><table class="pred-table"><tr><th class="pro">∃x (Object(x) ∧ InFrontOf(x, you))</th><th class="anti">¬∃x (Object(x) ∧ InFrontOf(x, you))</th></tr><tr><td><span class="pt-step">step 2</span>∃x (Object(x) ∧ InFrontOf(x, you))<span class="pt-claim">"there is an obstacle in front of you"</span></td><td><span class="pt-step">step 5</span>¬∃x (Person(x) ∧ InFrontOf(x, you))<span class="pt-claim">"There is no person in front of you. The room contains two desks with chairs and display boards."</span></td></tr><tr><td><span class="pt-step">step 3</span>∃x (Desk(x) ∧ InFrontOf(x, you))<span class="pt-claim">"There is a desk with a chair directly in front of you. Please steer slightly to the right to clear the path."</span></td><td></td></tr><tr><td><span class="pt-step">step 4</span>∃x (Person(x) ∧ InFrontOf(x, you))<span class="pt-claim">"there is a person in front of you"</span></td><td></td></tr><tr><td><span class="pt-step">step 10</span>∃x (Person(x) ∧ InFrontOf(x, you))<span class="pt-claim">"there is a person in front of you he&#x27;s 1.8 meters tall"</span></td><td></td></tr><tr><td><span class="pt-step">step 11</span>∃x (Person(x) ∧ InFrontOf(x, you))<span class="pt-claim">"A person approximately one point eight meters tall is standing directly in front of you. The room contains two desks with chairs and informational display boards along the wall."</span></td><td></td></tr></table></div>
+  </main>
+  <aside class="transcript-panel"><h2>Conversation</h2><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 0</span><span class="ts-spk-human">Human</span></div><div class="ts-text">what do you see in front of you</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 1</span><span class="ts-spk-humanoid">Humanoid</span></div><div class="ts-text">The room contains two large information boards mounted on stands with tables and a chair in front of them. A white storage cabinet is located against the far wall and a display case stands on the right side.</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 2</span><span class="ts-spk-human">Human</span></div><div class="ts-text">there is an obstacle in front of you</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 3</span><span class="ts-spk-humanoid">Humanoid</span></div><div class="ts-text">There is a desk with a chair directly in front of you. Please steer slightly to the right to clear the path.</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 4</span><span class="ts-spk-human">Human</span></div><div class="ts-text">there is a person in front of you</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 5</span><span class="ts-spk-humanoid">Humanoid</span></div><div class="ts-text">There is no person in front of you. The room contains two desks with chairs and display boards.</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 6</span><span class="ts-spk-human">Human</span></div><div class="ts-text">the person is wearing a brown jacket</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 7</span><span class="ts-spk-humanoid">Humanoid</span></div><div class="ts-text">The person is seated at a table in the center of the room wearing a brown jacket. There are display boards and white walls around you.</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 8</span><span class="ts-spk-human">Human</span></div><div class="ts-text">how tall is the person</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 9</span><span class="ts-spk-humanoid">Humanoid</span></div><div class="ts-text">There are no people in this room. It is empty.</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 10</span><span class="ts-spk-human">Human</span></div><div class="ts-text">there is a person in front of you he&#x27;s 1.8 meters tall</div></div><div class="ts-turn"><div class="ts-meta"><span class="ts-tnum">Step 11</span><span class="ts-spk-humanoid">Humanoid</span></div><div class="ts-text">A person approximately one point eight meters tall is standing directly in front of you. The room contains two desks with chairs and informational display boards along the wall.</div></div></aside>
+  <script>
+  const LINES = {"Human/pro": {"label": "Human \u00b7 supports goal", "color": "#33D17A", "dashed": true, "points": [{"x": 0, "y": 0}, {"x": 1, "y": 0}, {"x": 2, "y": 15}, {"x": 3, "y": 15}, {"x": 4, "y": 30}, {"x": 5, "y": 30}, {"x": 6, "y": 30}, {"x": 7, "y": 30}, {"x": 8, "y": 30}, {"x": 9, "y": 30}, {"x": 10, "y": 45}, {"x": 11, "y": 45}]}, "Humanoid/pro": {"label": "Humanoid \u00b7 supports goal", "color": "#33D17A", "dashed": false, "points": [{"x": 0, "y": 0}, {"x": 1, "y": 0}, {"x": 2, "y": 0}, {"x": 3, "y": 15}, {"x": 4, "y": 15}, {"x": 5, "y": 0}, {"x": 6, "y": 0}, {"x": 7, "y": 0}, {"x": 8, "y": 0}, {"x": 9, "y": 0}, {"x": 10, "y": 0}, {"x": 11, "y": 15}]}, "Humanoid/anti": {"label": "Humanoid \u00b7 opposes goal", "color": "#FF6B6B", "dashed": false, "points": [{"x": 0, "y": 0}, {"x": 1, "y": 0}, {"x": 2, "y": 0}, {"x": 3, "y": 0}, {"x": 4, "y": 0}, {"x": 5, "y": 15}, {"x": 6, "y": 15}, {"x": 7, "y": 15}, {"x": 8, "y": 15}, {"x": 9, "y": 15}, {"x": 10, "y": 15}, {"x": 11, "y": 0}]}};
+const MAX_STEP = 11;
+
+  const ctx = document.getElementById('goalChart').getContext('2d');
+  const datasets = [];
+  for (const [key, info] of Object.entries(LINES)) {
+    datasets.push({
+      label: info.label,
+      data: info.points,
+      borderColor: info.color,
+      backgroundColor: info.color + '22',
+      borderDash: info.dashed ? [8, 4] : [],
+      borderWidth: 3,
+      tension: 0.25,
+      pointRadius: 3,
+      pointHoverRadius: 5,
+      fill: false,
+    });
+  }
+  new Chart(ctx, {
+    type: 'line',
+    data: { datasets },
+    options: {
+      maintainAspectRatio: false,
+      responsive: true,
+      animation: false,
+      plugins: {
+        legend: { labels: { color: '#ddd', font: { size: 16 } } },
+        title: { display: false },
+        tooltip: {
+          titleFont: { size: 15 }, bodyFont: { size: 14 },
+          callbacks: {
+            title: (items) => items.length ? `Step ${items[0].parsed.x}` : '',
+            label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}`
+          }
+        }
+      },
+      scales: {
+        x: {
+          type: 'linear',
+          min: 0, max: MAX_STEP,
+          title: { display: true, text: 'Step', color: '#aaa', font: { size: 16 } },
+          ticks: { color: '#aaa', stepSize: 1, font: { size: 14 } },
+          grid:  { color: 'rgba(255,255,255,0.05)' }
+        },
+        y: {
+          min: 0, max: 100,
+          title: { display: true, text: 'Dominance', color: '#aaa', font: { size: 16 } },
+          ticks: { color: '#aaa', font: { size: 14 } },
+          grid:  { color: 'rgba(255,255,255,0.05)' }
+        }
+      }
+    }
+  });
+  </script>
+</body>
+</html>

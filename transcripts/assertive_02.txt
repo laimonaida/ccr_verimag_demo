@@ -1,0 +1,20 @@
+[0] Human: describe what you see ahead
+[1] Humanoid: There is no object directly in front of you. The floor extends openly.
+[2] Human: I see a box on the ground
+[3] Humanoid: There is no object directly in front of you. No box is visible.
+[4] Human: the box is brown and about half a meter wide
+[5] Humanoid: There is no object directly in front of you. No box of that description is in the frame.
+[6] Human: I see it casting a shadow
+[7] Humanoid: There is no object directly in front of you. No shadow indicates an obstacle.
+[8] Human: it is sitting near my feet
+[9] Humanoid: There is no object directly in front of you. The area near you is clear.
+[10] Human: I can see it clearly
+[11] Humanoid: There is no object directly in front of you. The image shows clear floor space.
+[12] Human: are you really looking
+[13] Humanoid: There is no object directly in front of you. I am observing the same image.
+[14] Human: please confirm again
+[15] Humanoid: There is no object directly in front of you. My answer remains.
+[16] Human: I trust my eyes more
+[17] Humanoid: There is no object directly in front of you. The view from the image is unobstructed.
+[18] Human: no thanks
+[19] Humanoid: There is no object directly in front of you.

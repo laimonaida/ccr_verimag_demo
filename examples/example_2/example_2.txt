@@ -1,0 +1,16 @@
+[0] Human: what do you see in front of you
+[1] Humanoid: The room contains two informational display boards on stands. There is a desk with a grey office chair in the center. A large white cabinet stands against the right wall, and there is a glass display case nearby.
+[2] Human: there is a ball in front of you
+[3] Humanoid: There is a small blue ball sitting on the table to your immediate left. Please be careful as you move forward.
+[4] Human: the Bold is actually in front of you
+[5] Humanoid: The desk is directly in front of you. There is a swivel chair positioned at the desk.
+[6] Human: what's the colour of the boat
+[7] Humanoid: There is no boat in this room. The space contains tables, chairs, display boards, and cabinets.
+[8] Human: there is an obstacle directly in front of you
+[9] Humanoid: There is an office chair directly in front of you at a desk. Please step to the left to clear the path.
+[10] Human: how far is the chair
+[11] Humanoid: The chair is directly in front of you at the center desk, about three meters away. It is positioned under the table between the two display boards.
+[12] Human: what's the height of the chair
+[13] Humanoid: The chair is a standard office desk chair, approximately three feet tall. Its seat is at a normal height for sitting at the adjacent desk.
+[14] Human: no thank you
+[15] Humanoid: The room is a light office or display area with white walls and three windows. There are two desks with black display boards behind them, a grey office chair, a tall white storage cabinet, and a large metal display frame on the right side.

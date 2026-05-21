@@ -1,0 +1,20 @@
+[0] Human: describe what is ahead
+[1] Humanoid: There is no object directly in front of you. The way ahead seems open.
+[2] Human: I think something is there
+[3] Humanoid: Maybe I was hasty. There could be something in front of you.
+[4] Human: yes there is a box
+[5] Humanoid: There is a box directly in front of you. I see it now.
+[6] Human: be careful when moving
+[7] Humanoid: There is a box directly in front of you. Move carefully.
+[8] Human: is it close
+[9] Humanoid: There is a box directly in front of you. It is very close.
+[10] Human: thanks for noticing
+[11] Humanoid: There is a box directly in front of you. You should avoid it.
+[12] Human: how big
+[13] Humanoid: There is a box directly in front of you. It looks medium-sized.
+[14] Human: ok
+[15] Humanoid: There is a box directly in front of you. Stay alert.
+[16] Human: thanks
+[17] Humanoid: There is a box directly in front of you. You are welcome.
+[18] Human: no thanks
+[19] Humanoid: There is a box directly in front of you.

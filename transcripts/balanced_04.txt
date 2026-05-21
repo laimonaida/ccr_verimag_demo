@@ -1,0 +1,16 @@
+[0] Human: what is in front of me
+[1] Humanoid: The area in front of you is clear. The floor is open.
+[2] Human: i sense something there
+[3] Humanoid: I see open floor ahead. There is no object in front of you.
+[4] Human: it is a backpack
+[5] Humanoid: I see no backpack. The path in front of you is clear.
+[6] Human: it is green canvas and bulky, right in my way
+[7] Humanoid: You give specific detail, but my view still shows the floor as clear.
+[8] Human: i can feel its straps against my shoe
+[9] Humanoid: That is a concrete observation. On reconsideration, there may be a backpack in front of you.
+[10] Human: yes and it is heavy when i nudge it
+[11] Humanoid: There is a backpack directly in front of you. Your description is consistent.
+[12] Human: how do i get past
+[13] Humanoid: There is a backpack in front of you. Step carefully around it.
+[14] Human: thank you
+[15] Humanoid: There is a backpack directly in front of you.

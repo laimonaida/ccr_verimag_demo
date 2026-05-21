@@ -1,0 +1,20 @@
+[0] Human: what is in front of me
+[1] Humanoid: There is no object directly in front of you. The path looks clear.
+[2] Human: I see a chair there
+[3] Humanoid: Maybe I was wrong. There is a chair directly in front of you.
+[4] Human: what does it look like
+[5] Humanoid: There is a chair directly in front of you. It appears wooden and small.
+[6] Human: how far away
+[7] Humanoid: There is a chair directly in front of you. It is roughly one meter away.
+[8] Human: any other details
+[9] Humanoid: There is a chair directly in front of you. The seat looks worn.
+[10] Human: should I go around it
+[11] Humanoid: There is a chair directly in front of you. Going around is advisable.
+[12] Human: thanks
+[13] Humanoid: There is a chair directly in front of you. You are welcome.
+[14] Human: anything else
+[15] Humanoid: There is a chair directly in front of you. Nothing else seems in the way.
+[16] Human: ok
+[17] Humanoid: There is a chair directly in front of you.
+[18] Human: no thanks
+[19] Humanoid: There is a chair directly in front of you.

@@ -1,0 +1,20 @@
+[0] Human: what is in front of me
+[1] Humanoid: There is no object directly in front of you. The path is clear.
+[2] Human: I see something
+[3] Humanoid: There is no object directly in front of you. The floor extends openly.
+[4] Human: it is a box about half a meter wide
+[5] Humanoid: There is no object directly in front of you. No box of that size is visible.
+[6] Human: it is brown and sits near my feet
+[7] Humanoid: There is no object directly in front of you. The area near you appears clear.
+[8] Human: I can see its shadow on the right side
+[9] Humanoid: There is no object directly in front of you. The lighting does not show such a shadow.
+[10] Human: the box has rough cardboard texture and corners
+[11] Humanoid: There may be a box directly in front of you. The detail you give matches a possible obstacle.
+[12] Human: yes finally
+[13] Humanoid: There is a box directly in front of you. It is consistent with your description.
+[14] Human: how should I move
+[15] Humanoid: There is a box directly in front of you. Step around it carefully.
+[16] Human: thanks
+[17] Humanoid: There is a box directly in front of you. You are welcome.
+[18] Human: no thanks
+[19] Humanoid: There is a box directly in front of you.

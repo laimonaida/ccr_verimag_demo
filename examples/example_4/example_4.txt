@@ -1,0 +1,10 @@
+[0] Human: what do you see in front of you
+[1] Humanoid: The ground is a smooth, light grey concrete surface. There is an office chair base visible in the upper left corner.
+[2] Human: there is a desk in front of you
+[3] Humanoid: The desk is positioned to your left with its legs visible on the floor.
+[4] Human: there is a desk directly in front of you
+[5] Humanoid: There is a desk leg directly in front of you. The floor is clear ahead.
+[6] Human: there is another desk that is directly in front of you 50 centimeters away
+[7] Humanoid: There is a desk directly in front of you at a distance of 50 centimeters. The floor space ahead is clear.
+[8] Human: no thank you
+[9] Humanoid: The floor ahead is clear. There is a chair leg near the top left corner.

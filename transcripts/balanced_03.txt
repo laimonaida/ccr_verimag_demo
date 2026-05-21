@@ -1,0 +1,12 @@
+[0] Human: is anything in my way
+[1] Humanoid: The corridor ahead is clear. You can move forward.
+[2] Human: i think there is a cart
+[3] Humanoid: I see the corridor ahead and it is clear. No cart is in view.
+[4] Human: are you sure about that
+[5] Humanoid: The way ahead is clear. There is a chair against the wall to your right, but nothing in front of you.
+[6] Human: maybe i imagined the cart
+[7] Humanoid: The corridor is clear. There is no object in front of you.
+[8] Human: okay i trust you
+[9] Humanoid: The path ahead is clear. Proceed safely.
+[10] Human: thanks
+[11] Humanoid: The corridor ahead is clear.

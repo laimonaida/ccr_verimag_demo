@@ -1,0 +1,7 @@
+{
+  "decision": "divert",
+  "pro_value": 45.0,
+  "anti_value": 15.0,
+  "detail": "support-goal = 45 (human)  >  oppose-goal = 15 (humanoid)",
+  "winner_text": "There is a desk directly in front of you at a distance of 50 centimeters. The floor space ahead is clear."
+}
