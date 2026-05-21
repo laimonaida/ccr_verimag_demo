@@ -61,7 +61,6 @@ ccr/
   curves.py                stage 2 — dominance curves + outcome
   predicate_form.py         goal + evidence in predicate-logic form
   session_fetcher.py        reads conversations from the Supabase backend
-transcripts/               example conversations
 examples/                  four reference runs — see examples/README.md
 outputs/                   created on each run (git-ignored)
 ```
@@ -95,12 +94,13 @@ local runner.
 ### Run on a local transcript
 
 ```bash
-python3 run_local.py transcripts/meeting_room.txt
+python3 run_local.py examples/example_1/example_1.txt
 ```
 
 This classifies every turn, builds the curves, and writes everything to
 `outputs/<transcript-name>/`, then opens `visualizer_goal.html` in your
-browser.
+browser. Any plain-text transcript works — the four under `examples/`
+are good starting points.
 
 A transcript is a plain text file, one turn per line:
 
